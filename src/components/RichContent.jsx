@@ -27,7 +27,7 @@ export default function RichContent({ data, onVendorSelect, onCheckout, onChipSe
     case 'recipe-cards':
       return <RecipeCards data={data} onSelect={onChipSelect} />;
     case 'lists-overview':
-      return <ListsOverview data={data} />;
+      return <ListsOverview data={data} onListSelect={onChipSelect} />;
     case 'share-link':
       return <ShareLink data={data} />;
     case 'notification':
@@ -343,31 +343,40 @@ function RecipeCards({ data, onSelect }) {
   );
 }
 
-function ListsOverview({ data }) {
+function ListsOverview({ data, onListSelect }) {
   return (
     <div className="space-y-2.5 mt-1">
-      {data.lists.map((list, index) => (
-        <motion.div
-          key={list.id}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: index * 0.08 }}
-          className="bg-bg-primary rounded-xl p-3.5 shadow-sm border border-border/15"
-        >
-          <div className="flex items-center gap-3">
-            <span className="text-2xl">{list.recurring ? '🔁' : list.emoji}</span>
-            <div className="flex-1">
-              <h4 className="text-[14px] font-semibold text-text-primary">{list.name}</h4>
-              <p className="text-[11px] text-text-secondary mt-0.5">
-                {list.itemCount} محصول
-                {list.shared && ` | اشتراکی با ${list.sharedWith} نفر`}
-                {list.recurring && ` | موعد بعدی: ${list.nextDate}`}
-                {!list.shared && !list.recurring && ` | آخرین تغییر: ${list.lastModified}`}
-              </p>
+      {data.lists.map((list, index) => {
+        const chipText = `${list.name} رو باز کن`;
+        const isClickable = list.name === 'خرید هفتگی';
+        return (
+          <motion.button
+            key={list.id}
+            type="button"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.08 }}
+            whileTap={isClickable ? { scale: 0.98 } : undefined}
+            onClick={isClickable ? () => onListSelect?.(chipText) : undefined}
+            className={`w-full text-right bg-bg-primary rounded-xl p-3.5 shadow-sm border border-border/15 ${
+              isClickable ? 'cursor-pointer active:bg-bg-secondary/50' : 'cursor-default'
+            }`}
+          >
+            <div className="flex items-center gap-3">
+              <span className="text-2xl">{list.recurring ? '🔁' : list.emoji}</span>
+              <div className="flex-1 min-w-0">
+                <h4 className="text-[14px] font-semibold text-text-primary">{list.name}</h4>
+                <p className="text-[11px] text-text-secondary mt-0.5">
+                  {list.itemCount} محصول
+                  {list.shared && ` | اشتراکی با ${list.sharedWith} نفر`}
+                  {list.recurring && ` | موعد بعدی: ${list.nextDate}`}
+                  {!list.shared && !list.recurring && ` | آخرین تغییر: ${list.lastModified}`}
+                </p>
+              </div>
             </div>
-          </div>
-        </motion.div>
-      ))}
+          </motion.button>
+        );
+      })}
     </div>
   );
 }
