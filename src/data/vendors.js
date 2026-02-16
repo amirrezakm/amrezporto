@@ -1,0 +1,51 @@
+export const vendors = [
+  {
+    id: 1,
+    name: 'فروشگاه سبزستان',
+    rating: 4.8,
+    reviews: 234,
+    delivery: 'امروز ۳-۵ بعدازظهر',
+    deliveryFee: 'رایگان',
+    coverage: 15,
+    total: 15,
+    totalPrice: 845000,
+    recommended: true,
+    emoji: '🏪',
+  },
+  {
+    id: 2,
+    name: 'سوپر بهار',
+    rating: 4.5,
+    reviews: 89,
+    delivery: 'فردا ۱۰-۱۲ صبح',
+    deliveryFee: '۱۵,۰۰۰ تومان',
+    coverage: 13,
+    total: 15,
+    totalPrice: 830000,
+    recommended: false,
+    missingItems: ['شکلات تلخ لینت', 'پنیر پگاه'],
+    emoji: '🛒',
+  },
+  {
+    id: 3,
+    name: 'هایپر مارکت آریا',
+    rating: 4.7,
+    reviews: 156,
+    delivery: 'امروز ۶-۸ شب',
+    deliveryFee: '۱۰,۰۰۰ تومان',
+    coverage: 15,
+    total: 15,
+    totalPrice: 865000,
+    recommended: false,
+    emoji: '🏬',
+  },
+];
+
+export const vendorProducts = {
+  sabzestan: [
+    { id: 101, name: 'کره رامک', price: 18000, emoji: '🧈' },
+    { id: 102, name: 'مربای سحر', price: 32000, emoji: '🍯' },
+    { id: 103, name: 'تخم مرغ محلی', price: 45000, emoji: '🥚' },
+    { id: 104, name: 'عسل طبیعی', price: 85000, emoji: '🍯' },
+  ],
+};
