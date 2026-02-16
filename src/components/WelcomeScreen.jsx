@@ -14,6 +14,14 @@ const getGreeting = () => {
 
 const quickActions = [
   {
+    id: FLOW_TYPES.FREE,
+    title: 'شروع آزاد',
+    subtitle: 'بگو چی می‌خوای',
+    icon: MessageCircle,
+    color: 'from-snapp-green to-primary',
+    bgLight: 'bg-blue-50',
+  },
+  {
     id: FLOW_TYPES.REORDER,
     title: 'سفارش همیشگی',
     subtitle: 'خریدهای هفتگی رو تکرار کن',
@@ -36,14 +44,6 @@ const quickActions = [
     icon: ClipboardList,
     color: 'from-purple-500 to-purple-600',
     bgLight: 'bg-purple-50',
-  },
-  {
-    id: FLOW_TYPES.FREE,
-    title: 'شروع آزاد',
-    subtitle: 'بگو چی می‌خوای',
-    icon: MessageCircle,
-    color: 'from-snapp-green to-primary',
-    bgLight: 'bg-blue-50',
   },
 ];
 
@@ -101,7 +101,7 @@ export default function WelcomeScreen({ onStartFlow, onStartCameraFlow, onVoiceS
       {/* Gradient Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-blue-50/80 via-white to-white pointer-events-none" />
 
-      <div className="relative px-5 pt-4 pb-8">
+      <div className="relative pl-5 pr-8 pt-4 pb-8">
         {/* Greeting */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -131,7 +131,7 @@ export default function WelcomeScreen({ onStartFlow, onStartCameraFlow, onVoiceS
           transition={{ delay: 0.2 }}
           className="mb-8"
         >
-          <div className="flex gap-3 overflow-x-auto pb-2 -mx-5 px-5" style={{ scrollSnapType: 'x mandatory' }}>
+          <div className="flex gap-3 overflow-x-auto pb-2 -mx-5 pl-5 pr-8" style={{ scrollSnapType: 'x mandatory' }}>
             {quickActions.map((action, index) => {
               const Icon = action.icon;
               return (
@@ -300,7 +300,7 @@ export default function WelcomeScreen({ onStartFlow, onStartCameraFlow, onVoiceS
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.6 }}
-        className="shrink-0 bg-bg-primary border-t border-border/20 px-3 py-2.5"
+        className="shrink-0 bg-bg-primary border-t border-border/20 pl-3 pr-5 py-2.5"
       >
         <CameraIntroModal
           isOpen={showCameraIntro}
