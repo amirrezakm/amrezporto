@@ -5,6 +5,7 @@ import BottomTabBar from './components/BottomTabBar';
 import TopNavBar from './components/TopNavBar';
 import WelcomeScreen from './components/WelcomeScreen';
 import ChatInterface from './components/ChatInterface';
+import ProductDocs from './components/ProductDocs';
 import { useChat } from './hooks/useChat';
 import { FLOW_TYPES } from './data/conversations';
 
@@ -71,6 +72,26 @@ function App() {
     }
   }, [currentView]);
 
+  const handleViewProductDocs = useCallback(() => {
+    setCurrentView('productDocs');
+    setChatTitle('Product Documentation');
+    setShowMenu(false);
+  }, []);
+
+  const handleBackFromDocs = useCallback(() => {
+    setCurrentView('welcome');
+    setChatTitle('دستیار خرید');
+  }, []);
+
+  // Render product docs in full desktop mode without mobile frame
+  if (currentView === 'productDocs') {
+    return (
+      <div className="w-full h-full bg-bg-primary overflow-hidden flex flex-col">
+        <ProductDocs onBack={handleBackFromDocs} />
+      </div>
+    );
+  }
+
   return (
     <AppShell>
       <TopNavBar
@@ -82,6 +103,7 @@ function App() {
         menuOpen={showMenu}
         onNewConversation={handleNewConversation}
         onStartVendorDemo={handleStartVendorDemo}
+        onViewProductDocs={handleViewProductDocs}
       />
 
       <div className="flex-1 overflow-hidden relative">
