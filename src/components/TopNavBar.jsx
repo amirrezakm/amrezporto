@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, EllipsisVertical, Plus, History, Settings } from 'lucide-react';
+import { ArrowRight, EllipsisVertical, Plus, History, Settings, Store } from 'lucide-react';
 
 export default function TopNavBar({
   title,
@@ -9,6 +9,7 @@ export default function TopNavBar({
   onMenuToggle,
   menuOpen,
   onNewConversation,
+  onStartVendorDemo,
 }) {
   return (
     <div className="relative shrink-0 z-40">
@@ -70,6 +71,18 @@ export default function TopNavBar({
                 <span className="text-[15px] text-text-primary">تاریخچه گفتگوها</span>
               </button>
               <div className="h-px bg-border/30 mx-4" />
+              {onStartVendorDemo && (
+                <>
+                  <button
+                    onClick={onStartVendorDemo}
+                    className="flex items-center gap-3 w-full px-4 py-3.5 hover:bg-bg-secondary active:bg-bg-tertiary transition-colors"
+                  >
+                    <Store size={18} className="text-text-secondary" />
+                    <span className="text-[15px] text-text-primary">دموی دستیار فروشگاه</span>
+                  </button>
+                  <div className="h-px bg-border/30 mx-4" />
+                </>
+              )}
               <button className="flex items-center gap-3 w-full px-4 py-3.5 hover:bg-bg-secondary active:bg-bg-tertiary transition-colors">
                 <Settings size={18} className="text-text-secondary" />
                 <span className="text-[15px] text-text-primary">تنظیمات دستیار</span>

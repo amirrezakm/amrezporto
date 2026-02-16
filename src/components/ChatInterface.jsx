@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import MessageBubble from './MessageBubble';
 import RichContent from './RichContent';
 import QuickChips from './QuickChips';
-import TypingIndicator from './TypingIndicator';
+import ThinkingIndicator from './ThinkingIndicator';
 import InputBar from './InputBar';
 
 export default function ChatInterface({
@@ -72,16 +72,17 @@ export default function ChatInterface({
           ))}
         </AnimatePresence>
 
-        {/* Typing Indicator */}
+        {/* AI Thinking Indicator */}
         <AnimatePresence>
           {isTyping && (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
+              initial={{ opacity: 0, y: 12, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.95 }}
+              transition={{ duration: 0.3, ease: 'easeOut' }}
               className="mb-3 flex justify-end"
             >
-              <TypingIndicator />
+              <ThinkingIndicator />
             </motion.div>
           )}
         </AnimatePresence>

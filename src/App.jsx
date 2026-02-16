@@ -55,6 +55,13 @@ function App() {
     setShowMenu(false);
   }, [chat]);
 
+  const handleStartVendorDemo = useCallback(() => {
+    setChatTitle(titles[FLOW_TYPES.VENDOR_ASSIST]);
+    chat.startFlow(FLOW_TYPES.VENDOR_ASSIST);
+    setCurrentView('chat');
+    setShowMenu(false);
+  }, [chat]);
+
   const handleTabChange = useCallback((tab) => {
     setActiveTab(tab);
     if (tab === 'assistant') {
@@ -74,6 +81,7 @@ function App() {
         onMenuToggle={() => setShowMenu(!showMenu)}
         menuOpen={showMenu}
         onNewConversation={handleNewConversation}
+        onStartVendorDemo={handleStartVendorDemo}
       />
 
       <div className="flex-1 overflow-hidden relative">
